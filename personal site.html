@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Finn Ihlanfeldt</title>
+<meta name="description" content="Finn Ihlanfeldt — Cornell Dyson '28, Finance & Business Analytics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #14213d;
+    --text: #2b2f36;
+    --muted: #6b7280;
+    --line: #e3dfd6;
+    --bg: #faf8f3;
+    --accent: #8a6d3b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.6;
+    font-size: 16px;
+  }
+  a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); transition: border-color .2s; }
+  a:hover { border-color: var(--accent); }
+
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(250,248,243,.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .inner {
+    max-width: 860px; margin: 0 auto; padding: 14px 24px;
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  }
+  nav .mark { font-family: "Cormorant Garamond", serif; font-size: 1.35rem; font-weight: 600; color: var(--ink); border: 0; }
+  nav ul { list-style: none; display: flex; gap: 22px; flex-wrap: wrap; }
+  nav ul a { font-size: .85rem; color: var(--muted); border: 0; letter-spacing: .02em; }
+  nav ul a:hover { color: var(--ink); }
+
+  main { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+  header.hero { padding: 96px 0 72px; border-bottom: 1px solid var(--line); }
+  .eyebrow { font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+  h1 {
+    font-family: "Cormorant Garamond", serif; font-weight: 600;
+    font-size: clamp(2.8rem, 7vw, 4.4rem); line-height: 1.05; color: var(--ink);
+    margin: 14px 0 20px;
+  }
+  .lede { font-size: 1.12rem; max-width: 620px; color: var(--text); }
+  .contact { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-block; padding: 10px 18px; font-size: .9rem; font-weight: 500;
+    border: 1px solid var(--ink); border-radius: 2px;
+  }
+  .btn.primary { background: var(--ink); color: #fff; }
+  .btn.primary:hover { background: #0d172b; }
+  .btn:hover { border-color: var(--ink); }
+
+  section { padding: 64px 0; border-bottom: 1px solid var(--line); }
+  section:last-of-type { border-bottom: 0; }
+  h2 {
+    font-family: "Cormorant Garamond", serif; font-weight: 600;
+    font-size: 2rem; color: var(--ink); margin-bottom: 32px;
+  }
+
+  .entry { display: grid; grid-template-columns: 1fr auto; gap: 2px 24px; margin-bottom: 36px; }
+  .entry:last-child { margin-bottom: 0; }
+  .entry h3 { font-size: 1.05rem; font-weight: 600; color: var(--ink); }
+  .entry .where { color: var(--muted); font-size: .9rem; text-align: right; white-space: nowrap; }
+  .entry .role { font-style: italic; color: var(--text); }
+  .entry .when { color: var(--muted); font-size: .9rem; text-align: right; white-space: nowrap; }
+  .entry .body { grid-column: 1 / -1; margin-top: 10px; }
+  .entry ul { padding-left: 18px; }
+  .entry li { margin-bottom: 6px; }
+  .entry li::marker { color: var(--accent); }
+  .entry p.note { color: var(--muted); font-size: .92rem; margin-top: 6px; }
+
+  .sub { grid-column: 1 / -1; margin-top: 18px; display: grid; grid-template-columns: 1fr auto; gap: 2px 24px; }
+
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-bottom: 40px; }
+  .stat { background: var(--bg); padding: 20px; }
+  .stat .n { font-family: "Cormorant Garamond", serif; font-size: 2rem; font-weight: 600; color: var(--ink); line-height: 1; }
+  .stat .l { font-size: .8rem; color: var(--muted); margin-top: 6px; }
+
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; }
+  .grid2 h4 { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; font-weight: 600; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag { font-size: .85rem; padding: 4px 10px; border: 1px solid var(--line); background: #fff; border-radius: 2px; }
+
+  footer { max-width: 860px; margin: 0 auto; padding: 40px 24px 60px; color: var(--muted); font-size: .85rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+  @media (max-width: 600px) {
+    nav ul { display: none; }
+    header.hero { padding: 64px 0 52px; }
+    .entry, .sub { grid-template-columns: 1fr; }
+    .entry .where, .entry .when { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="inner">
+    <a href="#top" class="mark">F. Ihlanfeldt</a>
+    <ul>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#campus">Campus</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="top">
+  <header class="hero">
+    <div class="eyebrow">Cornell University &middot; Dyson School &middot; Class of 2028</div>
+    <h1>Finn Ihlanfeldt</h1>
+    <p class="lede">Applied Economics and Management student concentrating in Finance and Business Analytics, with experience in options trading, financial modeling, and quantitative analysis. Fluent in French.</p>
+    <div class="contact">
+      <a class="btn primary" href="mailto:finnihlanfeldt@gmail.com">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/finn-ihlanfeldt" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </header>
+
+  <section id="education">
+    <h2>Education</h2>
+
+    <div class="stats">
+      <div class="stat"><div class="n">3.92</div><div class="l">Cornell GPA</div></div>
+      <div class="stat"><div class="n">4.0</div><div class="l">SMU Cox GPA</div></div>
+      <div class="stat"><div class="n">3rd</div><div class="l">Traders@SMU competition</div></div>
+      <div class="stat"><div class="n">FR</div><div class="l">Fluent French</div></div>
+    </div>
+
+    <div class="entry">
+      <h3>Cornell University, SC Johnson College of Business</h3>
+      <div class="where">Ithaca, NY</div>
+      <div class="role">B.S. Applied Economics and Management &mdash; Charles H. Dyson School</div>
+      <div class="when">Expected May 2028</div>
+      <div class="body"><p class="note">Concentrations in Finance and Business Analytics &middot; GPA 3.92</p></div>
+    </div>
+
+    <div class="entry">
+      <h3>HEC Paris</h3>
+      <div class="where">Paris, France</div>
+      <div class="role">Summer Program in Investment Banking: DCF, Public Comps &amp; Merger Models</div>
+      <div class="when">June 2026</div>
+    </div>
+
+    <div class="entry">
+      <h3>Southern Methodist University, Cox School of Business &mdash; Honors Program</h3>
+      <div class="where">Dallas, TX</div>
+      <div class="role">B.B.A. Finance</div>
+      <div class="when">Aug 2024 &ndash; May 2025</div>
+      <div class="body">
+        <p class="note">GPA 4.0 &middot; Honors with High Distinction &middot; University Merit Scholarship &middot; SMU in Four Early-Achievement Award</p>
+        <p class="note">Coursework: Statistics, Multivariable Calculus, Finance, Management &amp; Organizations, Business Strategy, Financial Accounting, Micro/Macroeconomics, Managerial Economics, Behavioral Finance, International Financial Management, Business Law</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+
+    <div class="entry">
+      <h3>Northport Creek Golf Course</h3>
+      <div class="where">Northport, MI</div>
+      <div class="role">Operations Manager</div>
+      <div class="when">Jun &ndash; Aug 2025</div>
+      <div class="body">
+        <ul>
+          <li>Managed daily operations of a public golf course, including customer check-in, tee time scheduling, and retail sales</li>
+          <li>Oversaw membership management, payments, and customer service for all players and guests</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="entry">
+      <h3>Marsh Trading</h3>
+      <div class="where">Chicago, IL</div>
+      <div class="role">Options Trading Intern</div>
+      <div class="when">May &ndash; Jul 2024</div>
+      <div class="body">
+        <ul>
+          <li>Studied options pricing and strategy under Miles Marsh, a former Kellogg lecturer and Morgan Stanley executive</li>
+          <li>Analyzed Black-Scholes and Cox-Ross-Rubinstein models to evaluate pricing and risk across equity options</li>
+          <li>Evaluated volatility, time decay, and risk exposure (Greeks) when structuring options strategies</li>
+          <li>Conducted company research and technical analysis to develop investment theses and options-based portfolio strategies</li>
+          <li>Developed detailed investment theses for two equities, including options selection, strike pricing, and industry considerations</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="campus">
+    <h2>Campus Involvement</h2>
+
+    <div class="entry">
+      <h3>Cornell University</h3>
+      <div class="where">Ithaca, NY</div>
+
+      <div class="sub">
+        <div class="role">Course Assistant, Hospitality Quantitative Analysis (HADM 2011)</div>
+        <div class="when">Aug &ndash; Dec 2026</div>
+        <div class="body" style="grid-column:1/-1;margin-top:8px">
+          <ul>
+            <li>Selected as a Course Assistant for an applied statistics course covering probability, hypothesis testing, regression analysis, and Excel-based quantitative modeling</li>
+            <li>Support students in applying statistical methods to analyze data and solve business problems; grade exams and problem sets, checking methodology and interpretation</li>
+            <li>Explain statistical concepts and quantitative methods during office hours and one-on-one support, adapting explanations to different levels of understanding</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sub">
+        <div class="role">Incoming Course Assistant, Business Statistics (AEM 3100)</div>
+        <div class="when">Spring 2027</div>
+        <div class="body" style="grid-column:1/-1;margin-top:8px">
+          <ul>
+            <li>Sole course assistant for one of three sections: run office hours, grade all exams and problem sets, and serve as students&rsquo; first point of contact</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sub">
+        <div class="role">Incoming Course Assistant, Marketing for Dyson Majors (AEM 2420)</div>
+        <div class="when">Spring 2027</div>
+        <div class="body" style="grid-column:1/-1;margin-top:8px">
+          <ul>
+            <li>Host weekly office hours on quantitative marketing concepts and grade exams, presentations, and product pitches</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="entry">
+      <h3>Traders@SMU</h3>
+      <div class="where">Dallas, TX</div>
+      <div class="role">Analyst</div>
+      <div class="when">Oct 2024 &ndash; May 2025</div>
+      <div class="body">
+        <ul>
+          <li>Developed and pitched an options-based earnings strategy using a short straddle on Dollar General with a Walmart hedge</li>
+          <li>Built models to analyze relationships between macroeconomic indicators and S&amp;P 500 performance</li>
+          <li>Placed 3rd in a cash-prize trading competition judged by a quantitative finance professional</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills &amp; Interests</h2>
+    <div class="grid2">
+      <div>
+        <h4>Technical</h4>
+        <div class="tags">
+          <span class="tag">Advanced Excel</span><span class="tag">SQL</span><span class="tag">Python</span>
+          <span class="tag">Financial Modeling</span><span class="tag">Options Analysis</span><span class="tag">Statistical Analysis</span>
+        </div>
+      </div>
+      <div>
+        <h4>Languages &amp; Certifications</h4>
+        <div class="tags">
+          <span class="tag">French (fluent)</span><span class="tag">Microsoft Office Excel Associate</span><span class="tag">Global Seal of Biliteracy (French)</span>
+        </div>
+      </div>
+      <div>
+        <h4>Community Service</h4>
+        <div class="tags">
+          <span class="tag">Cornell Move-In</span><span class="tag">Advocacy Center of Tompkins County fundraiser</span><span class="tag">Stewart Park service days (2026)</span>
+        </div>
+      </div>
+      <div>
+        <h4>Interests</h4>
+        <div class="tags">
+          <span class="tag">Golf (HCP 8)</span><span class="tag">Competitive ping pong &mdash; Cornell Club</span><span class="tag">Clarinet</span><span class="tag">Chorus (state-wide competitor)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p class="lede">The best way to reach me is by email or LinkedIn.</p>
+    <div class="contact">
+      <a class="btn primary" href="mailto:finnihlanfeldt@gmail.com">finnihlanfeldt@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/finn-ihlanfeldt" target="_blank" rel="noopener">linkedin.com/in/finn-ihlanfeldt</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>&copy; 2026 Finn Ihlanfeldt</span>
+  <span>Ithaca, NY &middot; Northport, MI &middot; Paris</span>
+</footer>
+
+</body>
+</html>
